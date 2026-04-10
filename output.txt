@@ -1,44 +1,19 @@
 Weekly Update Workflow Output
-Generated: 2026-04-10 17:55:47
+Generated: 2026-04-10 18:28:56
 ============================================================
 
 INPUT: RAW NOTES
 ============================================================
-devs need more time to fix bugs. testers dependent on dev team. client approvedd demo and okayed a one week extension. need to meet analusts, dev, test teams together and find rootcause to fix issue. senior manager wants to be included on call. client expects mitigation plan by EOD Mon. Set up call for Friday noon. senior dev team working on other high priority issue can't commit to both. need resource reallocation.
+(empty)
 
 ============================================================
 OUTPUT 1: STRUCTURED NOTES
 ============================================================
-## Weekly Work Updates
-- Client approved the demo and granted a one-week extension.
-
-## Blockers
-- Development team requires more time to fix bugs.
-- Senior development team is working on another high-priority issue and cannot commit to both.
-
-## Risks / Dependencies
-- Testing team is dependent on the development team.
-- Senior development team's current commitment to other high-priority issues is a dependency impacting bug resolution.
-- Client expects a mitigation plan by EOD Monday, posing a deadline-driven risk if not addressed.
-
-## Next Steps
-- Schedule a meeting with analysts [Human Review Needed for spelling confirmation: 'analusts' in raw notes], development, and testing teams to find the root cause to fix the issue.
-- Set up a call for Friday noon.
-- Ensure the senior manager is included on the upcoming call.
-- Prepare and deliver a mitigation plan to the client by EOD Monday. [Human Review Needed for clarification on specific content required for mitigation plan].
-- Address the need for resource reallocation.
+Insufficient input. Please provide some information to get started.
 
 ============================================================
 OUTPUT 2: EXECUTIVE SUMMARY EMAIL
 ============================================================
-Subject: Weekly Update - Project Progress and Next Steps
-
-Hi [Manager's Name],
-
-This week, the client approved the demo and granted a one-week extension. However, the development team requires more time for bug fixes, and the senior development team is currently committed to another high-priority issue, preventing immediate assistance. This creates a dependency for the testing team and poses a risk as the client expects a mitigation plan by EOD Monday. To address this, I will schedule a meeting with the analysts, development, and testing teams to identify root causes and set up a call for Friday noon, including the senior manager, to discuss resource reallocation. I also need to prepare and deliver the mitigation plan by Monday, and please note that some elements of the next steps require your review.
-
-Best regards,
-
-[Your Name]
+Insufficient input to generate email.
 
 ============================================================
