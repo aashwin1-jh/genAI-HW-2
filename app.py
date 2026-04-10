@@ -10,7 +10,7 @@ Weekly Update Workflow - Prototype
 ====================================
 Converts raw weekly work notes into:
   1. Structured notes (Weekly Work Updates, Blockers, Risks/Dependencies, Next Steps)
-  2. Executive summary email
+  2. Executive summary email (under 120 words)
 
 HOW TO RUN:
 -----------
@@ -47,53 +47,47 @@ MODEL = "gemini-2.5-flash"
 # ── Prompts ────────────────────────────────────────────────────────────────────
 
 # Prompt 1: Organize raw notes into 4 structured sections
-STRUCTURED_NOTES_PROMPT = """You are an assistant that helps business analysts organize their raw weekly work notes into a clean, structured format.
+STRUCTURED_NOTES_PROMPT = """You are an assistant that organizes raw weekly work notes for business analysts.
 
 Given the raw notes below, produce structured notes under exactly these 4 headers:
 
 ## Weekly Work Updates
-- List completed tasks and progress made this week.
-
 ## Blockers
-- List anything preventing work from moving forward.
-
 ## Risks / Dependencies
-- List dependencies on other teams, tools, or decisions, and any risks.
-
 ## Next Steps
-- List action items and planned work for the coming week.
-- Include any items that need follow-up or clarification as follow-ups here.
 
-Rules you MUST follow:
-1. NEVER invent, assume, or hallucinate details not explicitly stated in the input.
-2. If information for a section is missing or unclear, write "None noted" for that section.
-3. If ownership of a task is ambiguous (e.g. "Mary might handle..."), do NOT assign ownership. Instead flag it with "[Human Review Needed]".
-4. If a deadline or timeline is not confirmed, note it as unclear and flag with "[Human Review Needed]".
-5. If the input is vague, use "[Human Review Needed]" for any unclear items, keep tone professional but generic, and do NOT over-interpret.
-6. If the input contains messy shorthand, interpret it reasonably but flag anything uncertain with "[Human Review Needed]" and list missing data as follow-up items under Next Steps.
-7. If the input is completely empty, respond ONLY with: "Insufficient input. Please provide some information to get started."
+Rules:
+1. ONLY use information explicitly stated in the input. Do NOT infer, assume, or hallucinate any details.
+2. Do NOT infer deadlines, ownership, or intent unless explicitly stated.
+3. If information for a section is missing, write "Unclear" for that section.
+4. If ownership is ambiguous (e.g. "Mary might..."), do NOT assign ownership. Write the task and add "[Human Review Needed]".
+5. If wording is ambiguous or vague, add "[Human Review Needed]" next to that item.
+6. If a deadline is mentioned but not confirmed, write it as stated and add "[Human Review Needed]".
+7. Keep bullet points concise and consistent.
+8. If the input contains messy shorthand, clean it up but flag anything uncertain with "[Human Review Needed]". List missing information as follow-up items under Next Steps.
+9. If the input is empty or completely unusable, respond ONLY with: "Insufficient input. Please provide some information to get started."
 
 Raw notes:
 {notes}
 """
 
 # Prompt 2: Write a professional summary email from the structured notes
-SUMMARY_EMAIL_PROMPT = """You are an assistant that writes professional executive summary emails for business analysts.
+SUMMARY_EMAIL_PROMPT = """You are an assistant that writes executive summary emails for business analysts.
 
-Using the structured notes below, write a short, polished weekly update email from the analyst to their manager.
+Using the structured notes below, write a weekly update email from the analyst to their manager.
 
 Format:
 - Subject line (starting with "Subject:")
 - Greeting
-- 3-5 sentence body summarizing key updates, blockers, and next steps
+- Body: 3-5 sentences summarizing key updates, blockers, and next steps
 - Professional closing with name placeholder
 
-Rules you MUST follow:
-1. NEVER add details not present in the structured notes.
-2. Keep the body concise (under 150 words).
-3. If the structured notes say "Insufficient input", respond ONLY with: "Insufficient input to generate email."
-4. If items are flagged with "[Human Review Needed]", mention in the email that some items require manager review.
-5. Keep the tone professional but not overly formal.
+Rules:
+1. ONLY use information from the structured notes. Do NOT add any new details.
+2. Keep the body under 120 words.
+3. If items have "[Human Review Needed]", mention that some items need manager review.
+4. If the notes say "Insufficient input", respond ONLY with: "Insufficient input to generate email."
+5. Keep tone professional and concise.
 
 Structured notes:
 {structured_notes}
@@ -102,8 +96,8 @@ Structured notes:
 # ── Helper Functions ───────────────────────────────────────────────────────────
 
 def get_multiline_input():
-    """Prompt the user to paste their raw weekly notes.
-    Input ends when the user presses Enter on a blank line."""
+    """Prompt user to paste raw weekly notes.
+    Input ends when user presses Enter on a blank line."""
     print("\nPaste your raw weekly notes below.")
     print("Press Enter twice (blank line) when done:\n")
     lines = []
@@ -134,7 +128,7 @@ def call_gemini(client, prompt, retries=3, wait=10):
 
 
 def save_output(raw_notes, structured_notes, summary_email):
-    """Write the raw input and both outputs to output.txt with clear section dividers."""
+    """Save raw input and both outputs to output.txt with clear section dividers."""
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     divider = "=" * 60
 
@@ -179,7 +173,7 @@ def main():
     # Get raw notes from user
     raw_notes = get_multiline_input()
 
-    # Handle empty input directly without calling the API
+    # Handle empty input without calling the API
     if not raw_notes:
         empty_msg = "Insufficient input. Please provide some information to get started."
         email_msg = "Insufficient input to generate email."
@@ -206,7 +200,7 @@ def main():
         STRUCTURED_NOTES_PROMPT.format(notes=raw_notes)
     )
 
-    # Step 2: Generate executive summary email from the structured notes
+    # Step 2: Generate executive summary email from structured notes
     summary_email = call_gemini(
         client,
         SUMMARY_EMAIL_PROMPT.format(structured_notes=structured_notes)

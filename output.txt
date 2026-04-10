@@ -1,19 +1,47 @@
 Weekly Update Workflow Output
-Generated: 2026-04-10 18:28:56
+Generated: 2026-04-10 18:40:08
 ============================================================
 
 INPUT: RAW NOTES
 ============================================================
-(empty)
+mary sr. dev fixed bug. from test, dev,analyst team meeting - analysts to help with testing to meet delivery deadlines. client requests color change to app theme - Sam can handle it. senior manager included in weekly update emails. ashboard almost done maybe 90%? waiting on data from testing team still not received. dev team fixed some bugs but 3-4 still open not sure who owns. client liked demo but asked for changes + maybe another walkthrough next week. d new deadline not sure. Sam will check? must confirm. guess we're in a good spot and will have everything done in time! idk if clients will be free for walkthrough next week. can senior manager find out?
 
 ============================================================
 OUTPUT 1: STRUCTURED NOTES
 ============================================================
-Insufficient input. Please provide some information to get started.
+## Weekly Work Updates
+*   Mary (Sr. Dev) fixed a bug.
+*   Analysts will help with testing to meet delivery deadlines (decision from team meeting).
+*   Client requested a color change to the app theme.
+*   Senior manager included in weekly update emails.
+*   Dashboard estimated 90% complete [Human Review Needed].
+*   Dev team fixed some bugs.
+*   Client liked the demo but asked for changes.
+
+## Blockers
+*   Waiting on data from testing team; data not yet received.
+*   3-4 bugs still open; ownership is unclear.
+
+## Risks / Dependencies
+*   Client availability for a walkthrough next week is unknown.
+
+## Next Steps
+*   Sam to handle client request for app theme color change.
+*   Determine ownership for 3-4 open bugs.
+*   Prepare for potential client walkthrough next week [Human Review Needed].
+*   Sam to check and confirm new deadline [Human Review Needed].
+*   Senior manager to confirm client availability for next week's walkthrough.
 
 ============================================================
 OUTPUT 2: EXECUTIVE SUMMARY EMAIL
 ============================================================
-Insufficient input to generate email.
+Subject: Weekly Project Update
+
+Hi [Manager's Name],
+
+This week, the dev team addressed several bugs, and analysts will now assist with testing to meet delivery deadlines. The client approved the demo but requested changes, including an app theme color adjustment, which Sam is handling. Key blockers include awaiting data from the testing team and unclear ownership for 3-4 open bugs. For next steps, we need to determine bug ownership and prepare for a potential client walkthrough. Please note that the dashboard's 90% completion estimate, preparation for the walkthrough, and confirming new deadlines require your review.
+
+Best regards,
+[Your Name]
 
 ============================================================

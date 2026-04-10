@@ -29,4 +29,23 @@
 - The output became more operationally useful with clearer next steps 
 - The strict “no hallucination” rules still needs improvement.
 
+### Revision 2
+
+- Please build a python prototype in app.py for the workflow described in README.md
+- The script should run from command line
+- Consider the evaluations in eval_set.md
+- Do not hallucinate or add information not present in input
+- Do not infer deadlines, ownership, or intent unless explicitly stated in input
+- If information is unclear or missing, explicitly and simply write “Unclear”
+- If ownership or wording is ambiguous, add “Human Review Needed”
+- Keep bullet points concise and consistent
+- Executive summary email should be professional, concise, and under 120 words
+- Outputs should be in clear sections and saved to a output.txt file
+- Include clear comments and instructions to run the script
+
+#### Thoughts on output for Revision 2
+- Seems like the model did better with stricter constraints and got more cautious in the output by being better at flagging notes needed for human review. 
+- It improved in avoiding hallucinations but the formatting seems different. It used "-" for bullets which now uses "*". Formatting should be specified. 
+- There is some minor inference where the email states "client approved demo" when notes say "client liked demo". The prompt limits inference to deadlines. 
+- It is not context aware, it did not include positive sentiments from "we're in a good spot..." so it became less insightful
 
