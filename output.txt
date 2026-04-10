@@ -1,0 +1,40 @@
+Weekly Update Workflow Output
+Generated: 2026-04-10 15:06:41
+============================================================
+
+INPUT: RAW NOTES
+============================================================
+dashboard 80% done waiting on test data from test team. devs need to fix some bugs in code. client greenslight design wants demo next week.
+
+============================================================
+OUTPUT 1: STRUCTURED NOTES
+============================================================
+## Weekly Work Updates
+*   Dashboard completion at 80%.
+*   Client has approved (greenslighted) the design.
+
+## Blockers
+*   Awaiting test data from the test team.
+*   Bugs identified in code require developer fixes.
+
+## Risks / Dependencies
+*   Dependency on the test team for test data.
+
+## Next Steps
+*   Prepare for client demo next week.
+
+============================================================
+OUTPUT 2: EXECUTIVE SUMMARY EMAIL
+============================================================
+Subject: Weekly Update: Dashboard Progress & Upcoming Demo
+
+Hi [Manager's Name],
+
+This week, the dashboard development reached 80% completion, and the client has formally approved the design. We are currently blocked awaiting test data from the test team and have identified several bugs in the code requiring developer fixes. The dependency on the test team for data remains. My primary focus for next week will be preparing thoroughly for the client demo.
+
+Best regards,
+
+[Your Name]
+Business Analyst
+
+============================================================
