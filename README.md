@@ -15,3 +15,8 @@ Unstructured weekly notes that bullet points, meeting transcripts, notes, incomp
 
 ## Why task is valuable
 Analysts spend a lot of time cleaning up notes into concise and clear updates. Poorly structured updates lead to miscommunication and missed priorities. Automating this improves clarity and saves time.
+
+
+## Youtube Link: 
+
+https://youtu.be/kCmoXXzmd78
